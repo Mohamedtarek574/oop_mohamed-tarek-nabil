@@ -1,0 +1,118 @@
+package javaapplication364;
+import java.util.*;
+public class JavaApplication364 {    
+    public static void main(String[] args) 
+    {
+     class Vehicle 
+    {
+        String brand;
+        String model;
+        int year;
+        double price;
+
+    Vehicle(String brand, String model, int year, double price)
+    {
+        this.brand = brand;
+        this.model = model;
+        this.year = year;
+        this.price = price;
+    }
+
+    void displayDetails()
+    {
+        System.out.println("Brand =" + brand);
+        
+        System.out.println("Model = " + model);
+        
+        System.out.println("Year = " + year);
+    }
+
+    double calculateRentalPrice(int days) 
+    {
+        return price * days;
+    }
+
+    double calculateRentalPrice(int days, double discount) 
+    {
+        return (price * days) - (price * days * discount / 100);
+    }
+
+    @Override
+    
+    public String toString()
+    {
+        return brand + " " + model + " " + year;
+    }
+}
+
+   class Car extends Vehicle 
+    {
+    int doors;
+    Car(String brand, String model, int year, double price, int doors)
+    {
+        super(brand, model, year, price);
+        this.doors = doors;
+    }
+
+    @Override
+    void displayDetails() 
+    {
+        super.displayDetails();
+        System.out.println("Doors: " + doors);
+    }
+
+    @Override
+    public String toString() 
+    {
+        return super.toString() + " Doors: " + doors;
+    }
+}
+
+    class Motorcycle extends Vehicle
+    {
+    int engineCapacity;
+
+    Motorcycle(String brand, String model, int year, double price, int engineCapacity)          
+    {
+        super(brand, model, year, price);
+        this.engineCapacity = engineCapacity;
+    }
+
+    @Override
+            
+    void displayDetails() 
+    {
+        super.displayDetails();
+        System.out.println("Engine Capacity: " + engineCapacity);
+    }
+
+    @Override
+    
+    public String toString()
+    {
+        return super.toString() + " Engine: " + engineCapacity;
+    }
+}
+    
+        Car c = new Car("BMW", "320I", 2019, 50, 4);
+        Motorcycle m = new Motorcycle("BYD", "CBR", 2016, 30, 600);
+        
+
+        System.out.println("Car Details:");
+        c.displayDetails();
+        System.out.println("Motorcycle Details:");
+        m.displayDetails();
+        
+
+        System.out.println("Rental Price: " + m.calculateRentalPrice(3));
+        System.out.println("Car with discount: " +c.calculateRentalPrice(3, 10)); 
+        
+        System.out.println("Motorcycle with discount: " +   m.calculateRentalPrice(3, 10));
+        System.out.println("Rental Price: " + c.calculateRentalPrice(3));
+        
+        
+        System.out.println(c);
+        System.out.println(m);
+        
+    }
+}

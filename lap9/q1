@@ -1,0 +1,89 @@
+
+package javaapplication176;
+
+
+public class JavaApplication176 {
+
+    class Vehicle {
+    protected String brand;
+
+    public Vehicle(String brand) {
+        this.brand = brand;
+    }
+
+    public String getSpecs() {
+        return "Brand: " + brand;
+    }
+}
+
+class Car extends Vehicle {
+    private int numDoors;
+
+    public Car(String brand, int numDoors) {
+        super(brand);
+        this.numDoors = numDoors;
+    }
+
+    public int getNumDoors() {
+        return numDoors;
+    }
+
+    @Override
+    public String getSpecs() {
+        return "Brand: " + brand+ ", Doors: " + numDoors;
+    }
+    @Override
+    public boolean equals(Object o) {
+        if (this == o)
+            return true;
+
+        if (!(o instanceof Car))
+            return false;
+
+        Car other = (Car) o;
+
+        return brand.equals(other.brand) && numDoors == other.numDoors;
+    }
+}
+
+class Bicycle extends Vehicle {
+    private final boolean hasBasket;
+    public Bicycle(String brand, boolean hasBasket) {
+        super(brand);
+        this.hasBasket = hasBasket;
+    }
+    public boolean isHasBasket() {
+        return hasBasket;
+    }
+
+    @Override
+    public String getSpecs() {
+        return "Brand: " + brand  + ", Has Basket: " + hasBasket;
+    }
+}
+
+
+    public static void inspectVehicle(Vehicle v) {
+        System.out.println(v.getSpecs());
+        if (v instanceof Car) {
+            Car car = (Car) v;
+            System.out.println("Number of doors: " + car.getNumDoors());
+        } 
+        else if (v instanceof Bicycle) {
+            Bicycle bicycle = (Bicycle) v;
+            System.out.println( "Has basket: " + bicycle.isHasBasket());
+        } 
+        else {
+            System.out.println("Unknown vehicle type");
+        }
+    }
+    public static void main(String[] args) {
+        Car car1 = new Car("Bmw", 4);
+        Car car2 = new Car("Bmw", 4);
+        Bicycle bicycle = new Bicycle("Giant", true);
+        inspectVehicle(car1);
+        inspectVehicle(bicycle);
+        System.out.println(car1 == car2);
+        System.out.println(car1.equals(car2));
+    }
+}

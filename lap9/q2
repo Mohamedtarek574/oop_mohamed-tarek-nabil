@@ -1,0 +1,126 @@
+
+package javaapplication177;
+
+
+public class JavaApplication177 {
+
+    public static void processEmployee(Employee emp) {
+
+        System.out.println(emp.getDetails());
+
+        System.out.println("Pay with standard $500 corporate bonus: $"+ emp.calculatePay(500));
+
+        if (emp instanceof Manager) {
+            Manager manager = (Manager) emp;
+
+            System.out.println("-> [Manager Specific Call] Department: "+ manager.getDepartment());
+
+        } 
+        else if (emp instanceof Developer) {
+           Developer developer = (Developer) emp;
+
+            System.out.println("-> [Developer Specific Call] Language: " + developer.getProgrammingLanguage());
+        }
+}
+    
+    
+    public static void main(String[] args) {
+        System.out.println("run:");
+        System.out.println("1. POLYMORPHIC METHOD PROCESSING & DOWNCASTING");
+        Manager managerObj = new Manager( "Ahmed", 85000, "IT Operations", 12000);
+        Developer devObj = new Developer("Salma", 75000, "Java");
+        processEmployee(devObj);
+        System.out.println();
+        System.out.println( "2. EQUALITY COMPARISON (== vs .equals())");
+        Developer emp2 = new Developer("Salma", 75000, "Java");
+        Developer emp3 = new Developer("Salma", 75000, "Java");
+        System.out.println("emp2 == emp3: " + (emp2 == emp3));
+        System.out.println("emp2.equals(emp3): " + emp2.equals(emp3));
+    }
+}
+
+class Employee {
+    protected String name;
+    protected double baseSalary;
+
+    public Employee(String name, double baseSalary) {
+        this.name = name;
+        this.baseSalary = baseSalary;
+    }
+
+    public double calculatePay() {
+        return baseSalary;
+    }
+
+    public double calculatePay(double bonus) {
+        return baseSalary + bonus;
+    }
+
+    public String getDetails() {
+        return "Name: " + name + " | Base Salary: " + baseSalary;
+    }
+}
+
+class Manager extends Employee {
+    private String department;
+    private double bonus;
+
+    public Manager(String name, double baseSalary,
+                   String department, double bonus) {
+        super(name, baseSalary);
+        this.department = department;
+        this.bonus = bonus;
+    }
+
+    @Override
+    public double calculatePay() {
+        return baseSalary + bonus;
+    }
+
+    public String getDepartment() {
+        return department;
+    }
+
+    @Override
+    public String getDetails() {
+        return "Manager: " + name+ " | Dept: " + department + " | Total Pay: $" + calculatePay();
+    }
+}
+    class Developer extends Employee {
+    private String programmingLanguage;
+
+    public Developer(String name, double baseSalary,
+                    String programmingLanguage) {
+        super(name, baseSalary);
+        this.programmingLanguage = programmingLanguage;
+    }
+
+    @Override
+    public double calculatePay() {
+        return baseSalary * 1.10;
+    }
+
+    public String getProgrammingLanguage() {
+        return programmingLanguage;
+    }
+
+    @Override
+    public String getDetails() {
+        return "Developer: " + name + " | Language: " + programmingLanguage + " | Total Pay: $" + calculatePay();
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o)
+            return true;
+
+        if (!(o instanceof Developer))
+            return false;
+
+        Developer other = (Developer) o;
+
+        return programmingLanguage.equals(
+                    other.programmingLanguage)
+                && baseSalary == other.baseSalary;
+    }
+}
